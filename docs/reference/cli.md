@@ -226,6 +226,7 @@ A change to these rules is a new `cli_protocol`, announced like a contract chang
 | `revolut.account` | Revolut `Account` |
 | `revolut.transaction-page` | Revolut `TransactionPage` |
 | `ui.result-card` | `UiCardResult`: `zeo.ui-result/v1` with one read-only card (zeocore-SOW-42); `zeo.ui-result/v1` names it too |
+| `ui.result-card-fresh` | `UiFreshCardResult`: the same wire as `ui.result-card` (opt-in profile, zeocore-SOW-46); the card's `snapshot` with `source`, `observed_at` and `expires_at` is required. It checks shape and order only and reads no clock: a timestamp is not proof of freshness, and the consumer decides whether a card is stale now. Its JSON Schema is structural only (it cannot order the times or check the byte limits): accepted means the validator accepts, never schema-valid alone. |
 | `proof.report` | Internal `ProofReport`, alias `zeo.proof-report/v1` (sow: zeocore-SOW-45). A valid structure is not verified supporting evidence or current clearance. |
 | `library.view-v2` | Metadata-only citation view, alias `zeo.library-view/v2`; strict 4096-byte input, no receipt pointer or content. NFC and UTF-8 byte limits require the validator; schema `x-maxUtf8Bytes` is descriptive, not standard JSON Schema enforcement. |
 | `access.receipt-v2` | Separate citation access receipt, alias `zeo.access-receipt/v2`; acyclic digest binds exact view bytes and a distinct-read reservation. Shape is not current-read permission. |
