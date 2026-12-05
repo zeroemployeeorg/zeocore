@@ -461,4 +461,7 @@ class UiFreshCardResult(UiCardResult):
     ``validate_bytes(raw, "fresh")``) accepts it; schema-valid is not accepted.
     """
 
-    components: Annotated[list[FreshCardComponent], Field(min_length=1, max_length=1)]
+    # Narrows the base field: the model is frozen, so list invariance cannot bite.
+    components: Annotated[  # type: ignore[assignment]
+        list[FreshCardComponent], Field(min_length=1, max_length=1)
+    ]

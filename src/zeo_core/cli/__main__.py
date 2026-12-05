@@ -186,9 +186,10 @@ def _validate_bytes_contract(name: str, stdin: bytes) -> Answer:
             "value": library_validate(stdin).model_dump(mode="json", by_alias=True),
         }
     from zeo_core.contracts.ui import errors_of, validate_bytes
+    from zeo_core.contracts.ui.wire import Profile
 
     # ui.result-card-fresh: the same wire, the card's snapshot required (zeocore-SOW-46)
-    profile = "fresh" if name == "ui.result-card-fresh" else "default"
+    profile: Profile = "fresh" if name == "ui.result-card-fresh" else "default"
     errors = errors_of(stdin, profile)
     if errors:
         declared = _field_names(render_schema(name))
