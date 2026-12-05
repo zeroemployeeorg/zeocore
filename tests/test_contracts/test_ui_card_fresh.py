@@ -1,4 +1,4 @@
-"""zeocore-SOW-46: the ``ui.result-card-fresh`` profile, vector by vector.
+"""The ``ui.result-card-fresh`` profile, vector by vector.
 
 The vectors are files in ``fixtures/ui_result_card/fresh/`` so a consumer can run the
 same ones: every ``valid-*`` file is accepted and every ``refused-*`` file is refused,

@@ -166,7 +166,7 @@ def _loc(parts: tuple[str | int, ...]) -> tuple[str | int, ...]:
 
 
 def _model(profile: Profile) -> type[UiCardResult]:
-    """The model of ``profile``; ``fresh`` requires the snapshot (zeocore-SOW-46).
+    """The model of ``profile``; ``fresh`` requires the snapshot.
 
     An unknown profile raises: a mistyped name must never fall back to the looser model.
     """

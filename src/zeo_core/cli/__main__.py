@@ -188,7 +188,7 @@ def _validate_bytes_contract(name: str, stdin: bytes) -> Answer:
     from zeo_core.contracts.ui import errors_of, validate_bytes
     from zeo_core.contracts.ui.wire import Profile
 
-    # ui.result-card-fresh: the same wire, the card's snapshot required (zeocore-SOW-46)
+    # ui.result-card-fresh: the same wire, the card's snapshot required
     profile: Profile = "fresh" if name == "ui.result-card-fresh" else "default"
     errors = errors_of(stdin, profile)
     if errors:
