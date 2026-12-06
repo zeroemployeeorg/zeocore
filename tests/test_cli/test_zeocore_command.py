@@ -33,7 +33,7 @@ def test_the_command_is_installed_as_zeocore() -> None:
     assert scripts["zeocore"] == "zeo_core.cli.__main__:main"
 
 
-def test_version_names_the_release_and_both_protocols() -> None:
+def test_version_names_the_release_and_the_protocol() -> None:
     assert _call("version") == (
         0,
         {
@@ -41,7 +41,6 @@ def test_version_names_the_release_and_both_protocols() -> None:
             "ok": True,
             "zeocore": __version__,
             "cli_protocol": "1",
-            "zeoconnect_protocol": "1",
             "commands": sorted(COMMANDS),
         },
     )

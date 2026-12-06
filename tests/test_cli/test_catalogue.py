@@ -8,7 +8,7 @@ import inspect
 import pytest
 
 from zeo_core.cli import catalogue as catalogue_module
-from zeo_core.cli import client, protocol
+from zeo_core.cli import protocol
 from zeo_core.cli.__main__ import COMMANDS, run
 from zeo_core.cli.catalogue import CATALOGUE_SCHEMA, ENTRIES, EXIT_CODES
 from zeo_core.cli.schemas import SCHEMAS
@@ -80,17 +80,6 @@ def _declared_arguments(
     return declared
 
 
-@pytest.mark.parametrize(
-    "name", ["login", "logout", "whoami", "connections", "invoke", "artifact"]
-)
-def test_each_client_commands_arguments_match_its_parser(name: str) -> None:
-    """A flag added, removed or changed in a command must change the catalogue."""
-    entry = next(e for e in ENTRIES if e.name == name)
-    assert {
-        a.name: (a.required, a.takes_value, a.choices) for a in entry.arguments
-    } == _declared_arguments(getattr(client, name))
-
-
 def test_the_release_verbs_match_the_command_and_their_stdin_fields() -> None:
     from zeo_core.cli import release
 
@@ -125,7 +114,7 @@ def test_commands_that_read_stdin_say_what_they_read() -> None:
 
 
 @pytest.mark.parametrize(
-    "argv", [("version",), ("schema", "list"), ("digest",), ("whoami",)]
+    "argv", [("version",), ("schema", "list"), ("digest",), ("help",)]
 )
 def test_every_result_names_its_command_schema(argv: tuple[str, ...]) -> None:
     _, answer = _call(*argv)

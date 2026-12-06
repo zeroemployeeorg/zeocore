@@ -32,7 +32,7 @@ EXIT_CODES: Final = (
     (EXIT_INVALID, "invalid", "invalid input; nothing was sent or changed"),
     (EXIT_APPROVAL, "approval_required", "a person must approve; ask again later"),
     (EXIT_WAIT, "waiting", "still in flight or unavailable; ask the same again later"),
-    (EXIT_NOT_PAIRED, "not_paired", "no paired ZEOconnect session: run zeocore login"),
+    (EXIT_NOT_PAIRED, "not_paired", "no session is paired: zeocore has no command that pairs one"),
     (
         EXIT_AMBIGUOUS,
         "ambiguous",
@@ -84,10 +84,6 @@ class Entry:
         return f"zeocore.{self.name}/v1"
 
 
-_PROFILE = Argument(
-    "--profile", "the session profile; the default profile when omitted"
-)
-
 #: Every command, named explicitly, in the order ``zeocore help`` prints them.
 ENTRIES: Final[tuple[Entry, ...]] = (
     Entry(
@@ -103,17 +99,15 @@ ENTRIES: Final[tuple[Entry, ...]] = (
     ),
     Entry(
         "version",
-        "the release, cli_protocol and zeoconnect_protocol",
+        "the release and cli_protocol",
         "zeocore version",
     ),
     Entry(
         "doctor",
         "is this machine ready? one local, read-only check per line (Python, "
-        "session store, pairing, ZEOCONNECT_URL, extras); a failing check "
-        "names its next command, and who must act when it isn't you; exit 0 "
-        "when ready, 20 when not ready",
-        "zeocore doctor [--profile P]",
-        arguments=(_PROFILE,),
+        "extras); a failing check names its next command; exit 0 when "
+        "ready, 20 when not ready",
+        "zeocore doctor",
     ),
     Entry(
         "schema",
@@ -134,71 +128,6 @@ ENTRIES: Final[tuple[Entry, ...]] = (
         "the sha256 of stdin's RFC 8785 canonical bytes",
         "zeocore digest < value.json",
         stdin="any JSON value",
-    ),
-    Entry(
-        "login",
-        "pair this profile with ZEOconnect; emits a pairing event, then waits",
-        "zeocore login [--profile P] [--device-name NAME]",
-        arguments=(
-            _PROFILE,
-            Argument("--device-name", "how ZEOconnect names this device"),
-        ),
-    ),
-    Entry(
-        "logout",
-        "forget this profile's session",
-        "zeocore logout [--profile P]",
-        arguments=(_PROFILE,),
-    ),
-    Entry(
-        "whoami",
-        "the paired principal and organization",
-        "zeocore whoami [--profile P]",
-        arguments=(_PROFILE,),
-    ),
-    Entry(
-        "connections",
-        "the connections this principal may use",
-        "zeocore connections [--profile P] [--service S]",
-        arguments=(_PROFILE, Argument("--service", "only this service's connections")),
-    ),
-    Entry(
-        "invoke",
-        "run one ZEOconnect operation; a repeat replays the stored outcome",
-        "zeocore invoke <operation_id> --connection C [--occurrence N] "
-        "[--wait SECONDS | --wait-approval SECONDS] [--profile P] < arguments.json",
-        stdin="the operation's arguments, as a JSON object",
-        arguments=(
-            Argument(
-                "operation_id",
-                "the operation, for example hubspot.newsletter.create_draft",
-                required=True,
-            ),
-            Argument("--connection", "the connection to act through", required=True),
-            Argument("--occurrence", "a new value is a deliberate new act; default 1"),
-            Argument(
-                "--wait-approval",
-                "block up to SECONDS (1 to 3600) for a person's approval",
-            ),
-            Argument(
-                "--wait",
-                "block up to SECONDS (1 to 3600) until the outcome is final: through "
-                "approval, an answer still in flight, and ZEOconnect being "
-                "unavailable; the exit is the final answer's own (never retries 13)",
-            ),
-            _PROFILE,
-        ),
-    ),
-    Entry(
-        "artifact",
-        "download an artifact an operation produced",
-        "zeocore artifact get --out PATH [--profile P] < ref.json",
-        stdin="the artifact reference, as JSON",
-        arguments=(
-            Argument("action", "what to do", required=True, choices=("get",)),
-            Argument("--out", "where to write the bytes", required=True),
-            _PROFILE,
-        ),
     ),
     Entry(
         "release",

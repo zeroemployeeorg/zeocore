@@ -6,13 +6,10 @@ active operator delegation.
 ZeoCore reads a Revolut Business account: list accounts and read one bounded
 page of transactions. It never pays, transfers or changes settings.
 
-You can use it **on your own**, with your own Revolut account, on your own
+You use it **on your own**, with your own Revolut account, on your own
 machine, with no hosted service and no database. That is the **local profile**,
-described first. Organizations that prefer guided browser enrollment and
-managed custody can use the **hosted profile** through ZEOconnect instead.
-
-Profiles are selected explicitly. Nothing falls back from one to the other: a
-hosted failure stays a hosted failure and never reaches for local credentials.
+described first. There is no hosted profile: a credential owner holds the
+credential and constructs the client with it.
 
 **Live behaviour is unverified.** Models, routes and the enrollment flow follow
 Revolut's published Business API description and are exercised against offline
@@ -148,43 +145,14 @@ any client is built or any credential is sent. This holds even if you copy a
 directory or pass a store explicitly. Moving to another environment is an
 explicit `setup --new-key` there, never a reinterpretation of existing secrets.
 
-## Hosted profile: ZEOconnect
+## No hosted profile
 
-`RevolutBusinessClient` holds no credentials of its own. A credential owner
-constructs it with a current access token:
-
-| Concern | Owner |
-|---|---|
-| Typed operations, fixed-origin transport, normalization | The client, in both profiles |
-| Key, certificate, consent, exchange, refresh, files | The local profile above, for one person |
-| Guided enrollment, custody, coordinated refresh across workers, revocation | ZEOconnect, for the hosted profile |
-| Paging loop, checkpoints, deduplication, evidence storage, matching | The consuming application |
-
-Hosted enrollment is not yet admitted; the setup catalogue reports its state.
-
-From 0.14.0, `HostedRevolutBusinessClient` makes the same two reads through
-ZEOconnect, with the credential held by the Broker (Broker contract `1.0.0`
-§6). It is read-only and never makes a payment. Pass it a
-`HostedConnectionClient` and the connection's id:
-
-```python
-from zeo_core.integrations.revolut import (
-    HostedRevolutBusinessClient,
-    TransactionQuery,
-)
-
-revolut = HostedRevolutBusinessClient(client, connection_id=connection_id)
-accounts = revolut.list_accounts()
-page = revolut.list_transactions(TransactionQuery(from_=since, count=200))
-```
-
-Paging works as with the direct client. Two wire rules apply: the query's
-start field is sent as `from`, and every amount must arrive as an exact
-decimal string. A result that carries a JSON number is refused, not rounded. A
-Broker stop raises `HostedStoppedError`.
-Error codes from the client are sanitized categories, not diagnoses:
-`AUTHENTICATION` (401) does not establish that a token expired, and `ACCESS`
-(403) does not establish that a connection was revoked.
+zeocore holds no credential for anyone else. A credential owner constructs
+`RevolutBusinessClient` with a current access token, as below; custody,
+enrollment and refresh belong to that owner. Earlier releases carried a hosted
+client that read through ZEOconnect; it was removed (see the release notes),
+and an app that needs a managed credential calls OpenPassword
+through its SDK or CLI.
 
 ## Using the client directly
 

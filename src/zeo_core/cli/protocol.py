@@ -58,8 +58,6 @@ _NEXT_BY_OUTCOME: Final = {
     "upgrade_required": "upgrade zeocore with 'uv tool upgrade zeocore', then ask "
     "the same request again",
     "unavailable": "ask the same request again in a few seconds",
-    "no_session_store": "set ZEOCORE_SESSION_FILE to a private file, or run on a "
-    "Mac with a login Keychain",
     "extra_missing": "install the extra it names, then run the command again",
     "invalid": "fix each loc in errors, then validate the value again",
 }
@@ -67,7 +65,7 @@ _NEXT_BY_STATUS: Final = {
     EXIT_INVALID: "run zeocore help --json for this command's arguments and stdin",
     EXIT_APPROVAL: "ask the same request again once a person has approved it",
     EXIT_WAIT: "ask the same request again in a few seconds",
-    EXIT_NOT_PAIRED: "run zeocore login",
+    EXIT_NOT_PAIRED: "pair a session with the service that issued it",
     EXIT_AMBIGUOUS: "ask the same request again, and never send a new one",
     EXIT_HELD: "change the request as the message says, then run it again",
 }

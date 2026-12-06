@@ -112,7 +112,6 @@ nav:
       - Language models: integrations/llms.md
       - OpenAI managed Agents API: integrations/agents-api.md
       - Briefing sources: integrations/briefing-sources.md
-      - Model operation draft: integrations/model-operations.md
       - Gemini images: integrations/gemini-images.md
       - Revolut Business: integrations/revolut-business.md
       - ZEOconnect: integrations/zeoconnect.md
