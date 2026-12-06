@@ -65,7 +65,7 @@ _NEXT_BY_STATUS: Final = {
     EXIT_INVALID: "run zeocore help --json for this command's arguments and stdin",
     EXIT_APPROVAL: "ask the same request again once a person has approved it",
     EXIT_WAIT: "ask the same request again in a few seconds",
-    EXIT_NOT_PAIRED: "pair a session with the service that issued it",
+    EXIT_NOT_PAIRED: "run the service's own pairing step, then ask the same request again",
     EXIT_AMBIGUOUS: "ask the same request again, and never send a new one",
     EXIT_HELD: "change the request as the message says, then run it again",
 }

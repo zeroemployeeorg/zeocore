@@ -86,8 +86,7 @@ print as they finish.
 - **Errors never echo input.** A validation error is its location and type only.
   A location keeps declared field names and list positions; any other key (inside
   a free-form object such as `arguments`, or an unknown extra) shows as `*`.
-- **Exit status** is one family, the same numbers as the YouTube publish
-  command's:
+- **Exit status** is one family:
 
   | Code | Meaning |
   |---|---|

@@ -165,19 +165,11 @@ def test_digest_is_the_rfc_8785_canonical_sha256() -> None:
         )
 
 
-def test_the_exit_family_is_the_youtube_publish_family() -> None:
+def test_the_exit_family_keeps_its_numbers() -> None:
     from zeo_core.cli import __main__ as cli
-    from zeo_core.integrations.google.youtube import publish
 
-    assert (cli.EXIT_DONE, cli.EXIT_INVALID) == (
-        publish.EXIT_DONE,
-        publish.EXIT_INVALID,
-    )
-    assert (cli.EXIT_APPROVAL, cli.EXIT_WAIT, cli.EXIT_HELD) == (
-        publish.EXIT_APPROVAL,
-        publish.EXIT_WAIT,
-        publish.EXIT_HELD,
-    )
+    assert (cli.EXIT_DONE, cli.EXIT_INVALID) == (0, 2)
+    assert (cli.EXIT_APPROVAL, cli.EXIT_WAIT, cli.EXIT_HELD) == (10, 11, 20)
     assert (cli.EXIT_NOT_PAIRED, cli.EXIT_AMBIGUOUS) == (12, 13)
 
 
