@@ -30,21 +30,6 @@ SCHEMAS: Final[dict[str, str]] = {
     "connections.observation-artifact": (
         "zeo_core.contracts.connections.observation:ObservationArtifact"
     ),
-    "hosted.artifact-descriptor": (
-        "zeo_core.integrations.hosted.client:HostedArtifactDescriptor"
-    ),
-    "hosted.connection-summary": (
-        "zeo_core.integrations.hosted.transport:HostedConnectionWire"
-    ),
-    "hosted.availability-snapshot": (
-        "zeo_core.integrations.hosted.setup:AvailabilitySnapshot"
-    ),
-    "hosted.operation-request": (
-        "zeo_core.integrations.hosted.client:HostedOperationRequest"
-    ),
-    "hosted.operation-response": (
-        "zeo_core.integrations.hosted.client:HostedOperationResponse"
-    ),
     "ui.result-card": "zeo_core.contracts.ui.card:UiCardResult",
     "ui.widget-upsert": "zeo_core.contracts.ui.widgets:WidgetUpsert",
     "ui.widget-data-ref": "zeo_core.contracts.ui.widgets:DataRef",

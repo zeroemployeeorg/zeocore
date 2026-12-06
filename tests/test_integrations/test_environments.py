@@ -154,29 +154,6 @@ def test_google_and_bluesky_never_migrate_ambient_credentials(
         google.resolve_client_secret_path(str(inside))
 
 
-def test_keychain_custody_is_separate_for_modes_and_roots(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    from zeo_core.integrations.hosted.pairing import KeychainSecureSessionStore
-
-    services = []
-    cases: tuple[tuple[Path, IntegrationMode], ...] = (
-        (tmp_path, "test"),
-        (tmp_path, "production"),
-        (tmp_path / "other", "test"),
-    )
-    for root, mode in cases:
-        env = IntegrationEnvironment(mode, root, ("zeoconnect",))
-        activate(monkeypatch, env)
-        runner = MagicMock()
-        runner.run.return_value.returncode = 44
-        store = KeychainSecureSessionStore(runner=runner)
-        assert store.load() is None
-        args = runner.run.call_args.args[0]
-        services.append(args[args.index("-s") + 1])
-    assert len(set(services)) == 3
-
-
 @pytest.mark.parametrize("module", ["service", "service.integration"])
 @pytest.mark.parametrize("mode", ["test", "production"])
 def test_managed_llm_never_falls_back(

@@ -52,8 +52,7 @@ dependencies = [
     # zeo_core.config.load_dotenv_file(). Core, not an extra: every
     # integration reads its own secrets from os.environ, not just Google's.
     "python-dotenv>=1.0.0",
-    # Native ZEOconnect transport: normal installs are connection-ready, but
-    # importing and local resolution remain zero-network.
+    # HTTP client for the integrations; importing stays zero-network.
     "httpx>=0.27",
     # RFC 8785 canonical JSON: `zeocore digest` and every Broker request's
     # digest need it, so the zeocore command can't run without it.

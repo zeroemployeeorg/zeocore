@@ -92,13 +92,15 @@ def test_no_committed_schema_is_unnamed() -> None:
 def test_validate_answers_the_normalized_value() -> None:
     status, answer = _call(
         "validate",
-        "hosted.operation-request",
+        "ui.widget-data-ref",
         stdin=json.dumps(
             {
-                "connection_id": "con_google_12345678",
-                "operation_id": "google.drive.file.download",
-                "arguments": {"file_id": "f"},
-                "idempotency_key": "k",
+                "id": "d1",
+                "source": "example",
+                "fetched_at": "2026-12-01T00:00:00Z",
+                "as_of": None,
+                "replay": False,
+                "payload": {"file_id": "f"},
             }
         ).encode(),
     )
@@ -106,13 +108,8 @@ def test_validate_answers_the_normalized_value() -> None:
     assert answer["ok"] is True
     value = answer["value"]
     assert isinstance(value, dict)
-    # Optional fields added in later minor contracts come back as null.
-    assert {key: item for key, item in value.items() if item is not None} == {
-        "connection_id": "con_google_12345678",
-        "operation_id": "google.drive.file.download",
-        "arguments": {"file_id": "f"},
-        "idempotency_key": "k",
-    }
+    assert value["id"] == "d1"
+    assert value["payload"] == {"file_id": "f"}
 
 
 def test_a_value_that_does_not_match_is_held_and_never_echoes_input() -> None:
@@ -203,19 +200,21 @@ def test_main_writes_exactly_one_json_line_and_exits_with_the_status(
 def test_keys_inside_free_form_objects_are_redacted_and_fields_kept() -> None:
     status, answer = _call(
         "validate",
-        "hosted.operation-request",
+        "ui.widget-data-ref",
         stdin=json.dumps(
             {
-                "connection_id": "con_google_12345678",
-                "operation_id": "google.drive.file.download",
-                "arguments": {"patient-name-canary": {}},
-                "idempotency_key": "",
+                "id": "",
+                "source": "example",
+                "fetched_at": "2026-12-01T00:00:00Z",
+                "as_of": None,
+                "replay": False,
+                "payload": {"patient-name-canary": {}},
             }
         ).encode(),
     )
     assert status == 20
     assert "patient-name-canary" not in json.dumps(answer)
-    assert {"loc": ["idempotency_key"], "type": "string_too_short"} in answer["errors"]  # type: ignore[operator]
+    assert {"loc": ["id"], "type": "string_too_short"} in answer["errors"]  # type: ignore[operator]
 
 
 def test_an_internal_error_still_answers_one_line(

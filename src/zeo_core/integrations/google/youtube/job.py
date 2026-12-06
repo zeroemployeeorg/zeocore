@@ -1,8 +1,8 @@
 """The publish job directory: written once, an append-only event log, a final receipt.
 
 A job directory is the whole durable state of publishing one video. The studio writes
-``job.json`` and ``authorization.json``. The executor (``publish.py``) and the studio
-append to ``events/``. The executor writes ``receipt.json`` once, at the end.
+``job.json`` and ``authorization.json`` and appends to ``events/``. ``receipt.json`` is
+written once, at the end.
 
 Nothing is updated in place: every file is created exclusively, and state is the fold
 of the events. The identifiers follow ZEO Runtime's occurrence derivation
@@ -17,7 +17,7 @@ adviser's note r14, org-zeroemployeeorg#735 6045087532): authorized data may be 
 for at most 30 days unless refreshed. So nothing YouTube returned goes into the
 write-once files. The video's id, privacy, schedule and link live only in
 ``youtube.json``, which is replaced on refresh and deleted when a refresh fails
-(``publish retain``). The job's own record (what was sent, when, the operator's
+(a refresh). The job's own record (what was sent, when, the operator's
 authorization, that a publish happened) stays indefinitely.
 """
 

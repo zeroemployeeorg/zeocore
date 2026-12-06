@@ -39,7 +39,6 @@ CATALOG: dict[str, IntegrationSetup] = {
         name: IntegrationSetup("local-tools.md", prefixes=(prefix,))
         for name, prefix in _LOCAL_PREFIXES.items()
     },
-    "zeoconnect": IntegrationSetup("zeoconnect.md", entry_point=False),
     "gemini.images": IntegrationSetup("gemini-images.md", entry_point=False),
     "notebook": IntegrationSetup("notebook-execution.md", entry_point=False),
     # Configuration only. The private key and rotating tokens live in private

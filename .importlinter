@@ -103,9 +103,6 @@ ignore_imports =
     zeo_core.tools.builtin.kit -> zeo_core.integrations.kit.transport
     zeo_core.prompt._internal.enhancer -> zeo_core.integrations.llms.models
     zeo_core.prompt._internal.enhancer -> zeo_core.integrations.llms.service
-    zeo_core.integrations.hosted.services -> zeo_core.integrations.google.docs
-    zeo_core.integrations.hosted.services -> zeo_core.integrations.google.drive
-    zeo_core.integrations.hosted.services -> zeo_core.integrations.social.bluesky
     zeo_core.integrations.meetings.adapters -> zeo_core.integrations.google.calendar
     zeo_core.integrations.meetings.adapters -> zeo_core.integrations.google.sheets
     zeo_core.integrations.meetings.adapters -> zeo_core.integrations.notion.upsert

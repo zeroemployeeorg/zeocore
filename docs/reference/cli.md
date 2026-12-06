@@ -10,7 +10,7 @@ $ zeocore help --json
 $ zeocore version
 {"cli_protocol": "1", "commands": ["digest", "doctor", "help", "release", "schema", "validate", "version"], "ok": true, "schema": "zeocore.version/v1", "zeocore": "…"}
 $ zeocore schema list
-$ zeocore schema hosted.operation-request
+$ zeocore schema connections.normalized-error
 $ echo '{"code": "RATE_LIMITED", "message": "slow down"}' | zeocore validate connections.normalized-error
 $ echo '{"b": 1, "a": [1, 2]}' | zeocore digest
 {"ok": true, "schema": "zeocore.digest/v1", "sha256": "sha256:…"}
@@ -108,11 +108,6 @@ A change to these rules is a new `cli_protocol`, announced like a contract chang
 |---|---|
 | `connections.normalized-error` | `NormalizedError` |
 | `connections.observation-artifact` | `ObservationArtifact` |
-| `hosted.artifact-descriptor` | `HostedArtifactDescriptor` |
-| `hosted.availability-snapshot` | `AvailabilitySnapshot` |
-| `hosted.connection-summary` | one `GET /v1/connections` entry (`HostedConnectionWire`) |
-| `hosted.operation-request` | `HostedOperationRequest` |
-| `hosted.operation-response` | `HostedOperationResponse` |
 | `revolut.account` | Revolut `Account` |
 | `revolut.transaction-page` | Revolut `TransactionPage` |
 | `ui.result-card` | `UiCardResult`: `zeo.ui-result/v1` with one read-only card (zeocore-SOW-42); `zeo.ui-result/v1` names it too |

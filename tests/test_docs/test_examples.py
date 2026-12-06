@@ -55,10 +55,6 @@ SAFE_EXAMPLES = (
         "REQUEST ONLY: no authorization minted; no provider called\n",
     ),
     ExampleCase(
-        "zeoconnect_usage.py",
-        "FAKE: selected Drive bytes verified; no credential or network\n",
-    ),
-    ExampleCase(
         "kit_usage.py",
         "Draft created through registered capability: 57\n"
         "Track the new send object: 58\n"

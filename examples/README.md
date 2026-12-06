@@ -182,7 +182,6 @@ These base-install examples run offline and need no key:
 | Run from the checkout root | Observable result |
 |---|---|
 | `python examples/environment_usage.py` | Distinct private test/production state; an ambient Kit key is excluded. |
-| `python examples/zeoconnect_usage.py` | A typed service requirement resolves under the explicit fake profile and downloads exact fixture bytes. |
 | `python examples/gemini_request.py` | Private reference bytes are verified and a Gemini request is constructed; no authorization or generation occurs. |
 | `python examples/notion_governed_upsert.py` | A governed upsert request binds its marker and source without dispatching. |
 

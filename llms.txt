@@ -141,8 +141,6 @@ file under examples/ — every one of them is runnable as printed
   Simulated examples do not send email. Live sends require explicit authorization.
 - `zeo_core.integrations.environments.IntegrationEnvironment`: explicit test or
   production state and credential selection. Start with [account setup](docs/integrations/README.md).
-- `zeo_core.integrations.hosted`: `ServiceResolver`, `ServiceRequirement`,
-  `ExecutionProfile`, `Ready`; profiles require explicit placement and services.
 - `zeo_core.integrations.gemini`: `ImageGenerationService`, `ImageGenerationRequest`,
   `ImageArtifactStore`; admitted connections, host signatures and Keychain custody.
   Request construction grants no authority. [Guide](docs/integrations/gemini-images.md).
