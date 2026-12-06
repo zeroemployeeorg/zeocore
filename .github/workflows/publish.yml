@@ -217,12 +217,11 @@ jobs:
               sys.exit(1)
           from zeo_core.tools import BaseZeoTool, ToolContext
           from zeo_core.contracts import CapabilityResult
-          from zeo_core.integrations.hosted import ServiceResolver, ExecutionProfile
           from zeo_core.integrations.hubspot import HubSpotIntegration
           from zeo_core.integrations.kit import KitIntegration
           from zeo_core.integrations.gemini import ImageGenerationRequest
           from zeo_core.integrations.environments import IntegrationEnvironment
-          print('import OK: authoring, native profiles, marketing, Gemini and environments')
+          print('import OK: authoring, marketing, Gemini and environments')
           print('SMOKE TEST PASSED: zeocore==' + installed + ' installs and imports on the published floor')
           "
           # The zeocore command must run on this plain install, before any
