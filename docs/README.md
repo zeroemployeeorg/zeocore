@@ -120,7 +120,6 @@ examples are offline and which need optional dependencies or account setup.
 ## Release 0.10.0 workflows
 
 Explore [managed environments](integrations/environments.md),
-[native profiles](tutorials/zeoconnect-hosted-profile.md),
 [Gemini image requests](integrations/gemini-images.md) and
 [notebook authoring](integrations/authoring-reference.md).
 The [learning path](learning-path.md) puts the complete guides in order.

@@ -68,9 +68,8 @@ your existing configuration. It refuses symlinks that join environment directori
 ```
 
 Google and Bluesky use credential files under the selected `credentials/` tree.
-ZEOconnect uses a distinct Keychain service for each resolved state root and mode.
-Managed runs do not import old Google tokens, shared user config or the old hosted
-session automatically. Config and credential path overrides must remain inside
+Managed runs do not import old Google tokens or shared user config
+automatically. Config and credential path overrides must remain inside
 the selected state directory, including after resolving symlinks. Copy the correct
 new client-secret file into that directory; never move a production refresh token
 into the test track. `HOME` is preserved, not redirected.

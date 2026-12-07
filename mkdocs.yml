@@ -93,7 +93,6 @@ nav:
       - Resilient execution: tutorials/resilient-execution.md
       - HubSpot marketing: tutorials/hubspot-marketing.md
       - Kit marketing: tutorials/kit-marketing.md
-      - Managed profiles: tutorials/zeoconnect-hosted-profile.md
       - MCP server: tutorials/mcp-server-with-claude-code.md
       - Notion: tutorials/notion-integration.md
       - Google Calendar: tutorials/calendar-integration.md
@@ -112,10 +111,8 @@ nav:
       - Language models: integrations/llms.md
       - OpenAI managed Agents API: integrations/agents-api.md
       - Briefing sources: integrations/briefing-sources.md
-      - Model operation draft: integrations/model-operations.md
       - Gemini images: integrations/gemini-images.md
       - Revolut Business: integrations/revolut-business.md
-      - ZEOconnect: integrations/zeoconnect.md
       - Meeting operations: integrations/meetings.md
       - Local tools: integrations/local-tools.md
       - Notebook execution: integrations/notebook-execution.md

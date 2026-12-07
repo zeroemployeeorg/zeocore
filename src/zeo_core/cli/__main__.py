@@ -4,10 +4,9 @@ Commands (``zeocore help`` is the machine catalogue of all of them):
 
 - ``zeocore help [--json]``: every command, its arguments, stdin, the exit
   family and its result schema (``zeo_core.cli.catalogue``).
-- ``zeocore version``: the release, this command's protocol and the
-  ZEOconnect protocol it speaks.
+- ``zeocore version``: the release and this command's protocol.
 - ``zeocore doctor``: is this machine ready? One local, read-only check per line
-  (Python, session store, pairing, ``ZEOCONNECT_URL``, extras); each failing
+  (Python, extras); each failing
   check names the next command (``zeo_core.cli.doctor``).
 - ``zeocore schema list``: the stable schema names.
 - ``zeocore schema <name>``: that contract as JSON Schema 2020-12.
@@ -16,8 +15,6 @@ Commands (``zeocore help`` is the machine catalogue of all of them):
   ``{"ok": false, "errors": [{"loc": [...], "type": ...}]}``. Errors never
   echo input values.
 - ``zeocore digest``: the sha256 of stdin's RFC 8785 canonical bytes.
-- ``zeocore login | logout | whoami | connections | invoke | artifact get``:
-  the ZEOconnect Broker client (``zeo_core.cli.client``).
 - ``zeocore release sign | verify | pack | receive | send | serve | tree-digest``: the
   shared signing step
   (``zeo_core.cli.release``). It needs the ``github`` extra and loads only
@@ -58,7 +55,7 @@ from zeo_core.adapters.runtime_host.canonical import (
     parse_json,
 )
 
-from . import client, doctor
+from . import doctor
 from .catalogue import catalogue
 from .protocol import (
     CLI_PROTOCOL,
@@ -110,13 +107,11 @@ def _version(args: Sequence[str], _stdin: bytes) -> Answer:
     if args:
         return _invalid("version takes no arguments")
     from zeo_core import __version__
-    from zeo_core.integrations.hosted.transport import ZEOCONNECT_PROTOCOL_VERSION
 
     return OK, {
         "ok": True,
         "zeocore": __version__,
         "cli_protocol": CLI_PROTOCOL,
-        "zeoconnect_protocol": ZEOCONNECT_PROTOCOL_VERSION,
         "commands": sorted(COMMANDS),
     }
 
@@ -268,21 +263,15 @@ def _help(args: Sequence[str], _stdin: bytes) -> Answer:
 
 #: Every command, named explicitly. Nothing is discovered or loaded by name.
 COMMANDS: Final[dict[str, Command]] = {
-    "artifact": client.artifact,
-    "connections": client.connections,
     "digest": _digest,
     "doctor": doctor.doctor,
     "help": _help,
-    "invoke": client.invoke,
-    "login": client.login,
-    "logout": client.logout,
     "release": _release,
-    "whoami": client.whoami,
     "schema": _schema,
     "validate": _validate,
     "version": _version,
 }
-_READS_STDIN: Final = frozenset({"artifact", "digest", "invoke", "release", "validate"})
+_READS_STDIN: Final = frozenset({"digest", "release", "validate"})
 
 
 def run(argv: Sequence[str], stdin: Callable[[], bytes]) -> Answer:

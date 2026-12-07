@@ -35,11 +35,9 @@ is a candidate; consult its [guide](../how-to/runtime-host.md) before integratio
 
 ::: zeo_core.integrations.kit.KitIntegration
 
-## Account tracks and execution profiles
+## Account tracks
 
 ::: zeo_core.integrations.environments.IntegrationEnvironment
-
-::: zeo_core.integrations.hosted.ExecutionProfile
 
 ## Gemini requests
 

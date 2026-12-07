@@ -21,23 +21,19 @@ Every `zeocore` answer is JSON lines on stdout. Events carry `event`, and the la
 | Check a value against a contract | `zeocore validate <name> < value.json`; `zeocore schema list` names them |
 | Get a contract as JSON Schema 2020-12 | `zeocore schema <name>` |
 | Fingerprint a request (RFC 8785 sha256) | `zeocore digest < value.json` |
-| Run a ZEOconnect operation and wait for its outcome | `zeocore invoke <operation_id> --connection C --wait SECONDS < arguments.json` |
-| Check this machine is ready (Python, session store, pairing, Broker URL, extras), each failure with its fix | `zeocore doctor` |
-| Check pairing and connections | `zeocore whoami`, then `zeocore connections` (pair first with `zeocore login`) |
+| Check this machine is ready (Python, extras), each failure with its fix | `zeocore doctor` |
 
 **Exit codes**, the same for every command, also listed in `help --json`:
 - 0 done;
 - 2 invalid input, nothing sent;
 - 10 approval required;
 - 11 still in flight, so ask the same again;
-- 12 not paired: run `zeocore login`;
+- 12 not paired (no command in this release pairs a session, so none returns it);
 - 13 ambiguous, never retried automatically;
 - 20 refused or held (for `doctor`: not ready, some check failed);
 - 1 internal, which for an effect counts as ambiguous.
 
 **Errors end with what to do.** A failing answer's `message` is `what failed; the next action`. For an internal error (exit 1), rerun the same command with `ZEOCORE_DEBUG=1` (diagnostics go to stderr, never the input; frame paths are absolute and can include the installing user's home directory, so it is an explicit opt-in), and report the command, the zeocore version and that output.
-
-`invoke` is idempotent. The same connection, operation, arguments and `--occurrence` replay the stored outcome, and a new `--occurrence` is a deliberate new act.
 
 ## Newsletters
 

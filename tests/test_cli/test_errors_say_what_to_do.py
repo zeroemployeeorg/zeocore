@@ -208,16 +208,3 @@ def test_only_the_value_1_turns_debug_on(
     _broken(monkeypatch)
     _, err = _fail(capsys)
     assert err == ""
-
-
-def test_a_not_paired_profile_keeps_its_own_action_through_the_exception() -> None:
-    from zeo_core.cli import client
-
-    error = client._NotPairedError(
-        "not_paired", own_action("this profile is not paired; run zeocore login")
-    )
-    answer = client._not_paired(error)
-    assert answer is not None
-    assert with_next_action(12, answer[1])["message"] == (
-        "this profile is not paired; run zeocore login"
-    )
