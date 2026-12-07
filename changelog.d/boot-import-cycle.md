@@ -1,0 +1,2 @@
+bump: patch
+**`zeo_core.integrations.boot` imports first again.** In a fresh interpreter, `from zeo_core.integrations.boot import load_integrations` failed with a circular import because `zeo_core.integrations.core` imported `boot` back at load time. `core` now re-exports `get_global_registry` and `load_integrations` lazily, so both names stay public from `zeo_core.integrations.core` and the import works in either order. A test imports each order in a fresh interpreter.
