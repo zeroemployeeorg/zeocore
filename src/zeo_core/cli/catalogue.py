@@ -32,7 +32,11 @@ EXIT_CODES: Final = (
     (EXIT_INVALID, "invalid", "invalid input; nothing was sent or changed"),
     (EXIT_APPROVAL, "approval_required", "a person must approve; ask again later"),
     (EXIT_WAIT, "waiting", "still in flight or unavailable; ask the same again later"),
-    (EXIT_NOT_PAIRED, "not_paired", "no session is paired: zeocore has no command that pairs one"),
+    (
+        EXIT_NOT_PAIRED,
+        "not_paired",
+        "no session is paired: zeocore has no command that pairs one",
+    ),
     (
         EXIT_AMBIGUOUS,
         "ambiguous",
