@@ -1,10 +1,10 @@
 """``zeocore doctor``: is this machine ready to use the command? (ZEOCORE-SOW-31 rule 6)
 
 One local, read-only pass that answers what an agent otherwise finds out by
-failing: the Python floor and the extras each command needs. It makes no network call, writes nothing and
-never prints a token, a path or a value from the environment. A check that
-fails names the exact next command, and ``who`` when someone other than the
-caller must act.
+failing: the Python floor and the extras each command needs. It makes no
+network call, writes nothing and never prints a token, a path or a value from
+the environment. A check that fails names the exact next command, and ``who``
+when someone other than the caller must act.
 
 Each check is an event line (``{"event": "check", ...}``); the result is last
 and carries the same checks, so one line is enough for a caller that doesn't
