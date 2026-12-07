@@ -429,3 +429,39 @@ class UiCardResult(_Closed):
                 "ui_observed_after_produced", "observed_at is later than produced_at"
             )
         return self
+
+
+class FreshSnapshot(Snapshot):
+    """The ``ui.result-card-fresh`` snapshot: ``expires_at`` is required."""
+
+    expires_at: Timestamp
+
+
+class FreshCardComponent(CardComponent):
+    """A card whose snapshot is required."""
+
+    snapshot: FreshSnapshot
+
+
+class UiFreshCardResult(UiCardResult):
+    """
+    The opt-in ``ui.result-card-fresh`` profile of ``zeo.ui-result/v1``.
+
+    The wire tag and every rule of :class:`UiCardResult` are unchanged; the one
+    difference is that the card MUST carry ``snapshot`` with ``source``,
+    ``observed_at`` and ``expires_at``. A timestamp is not fresh authority: the
+    validator checks shape and order only, reads no clock and does no I/O, so
+    whether a card is stale now is the consumer's check (``expires_at`` can only
+    shorten the host's policy).
+
+    Like the default contract, this JSON Schema is STRUCTURAL ONLY: it cannot say that
+    ``expires_at`` is later than ``observed_at`` or that ``observed_at`` is not after
+    ``produced_at``, and it does not check the byte limits or the text classes. A card
+    is accepted only when ``zeocore validate ui.result-card-fresh`` (or the Python
+    ``validate_bytes(raw, "fresh")``) accepts it; schema-valid is not accepted.
+    """
+
+    # Narrows the base field: the model is frozen, so list invariance cannot bite.
+    components: Annotated[  # type: ignore[assignment]
+        list[FreshCardComponent], Field(min_length=1, max_length=1)
+    ]
