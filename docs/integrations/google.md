@@ -11,8 +11,7 @@ Covers `google.mail`, `google.drive`, `google.calendar`, `google.docs`,
 client JSON file and a user authorization token; a plain Google API key does
 not authorize these user-data integrations. The local adapter opens a browser
 on first authorization and saves refresh credentials. For unattended use,
-authorize the chosen account on the deployment host before scheduling jobs,
-or use the separately provisioned [hosted profile](zeoconnect.md).
+authorize the chosen account on the deployment host before scheduling jobs.
 
 ## Test account and OAuth client
 
