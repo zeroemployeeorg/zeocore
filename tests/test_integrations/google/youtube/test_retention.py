@@ -49,14 +49,16 @@ def _ok(privacy: str = "public") -> HostedOperationResponse:
     )
 
 
-def _published(tmp_path: Path, days_old: int, number: int = 1) -> JobDirectory:
+def _published(
+    tmp_path: Path, days_old: int, number: int = 1, now: datetime = NOW
+) -> JobDirectory:
     jd = JobDirectory(make_job(tmp_path, job_number=number))
     jd.write_provider_record(
         ProviderRecord(
             video_id="vid1",
             privacy="private",
             video_url="https://youtu.be/vid1",
-            fetched_at=NOW - timedelta(days=days_old),
+            fetched_at=now - timedelta(days=days_old),
         )
     )
     jd.append(actor="executor", type="uploaded", provider_record="youtube.json")
@@ -176,7 +178,8 @@ def test_retain_cli_reports_json(
 ) -> None:
     from zeo_core.integrations.google.youtube import publish
 
-    _published(tmp_path, days_old=1)
+    # The command reads the real clock, so this record is dated from it.
+    _published(tmp_path, days_old=1, now=datetime.now(UTC))
 
     class _Transport:
         def close(self) -> None:
