@@ -142,10 +142,10 @@ files on PyPI carry GitHub attestations for `zeroemployeeorg/zeocore`,
 - **Every publish goes through the protected `pypi` environment.** `publish.yml`
   no longer has a `testpypi` dispatch target, its job or its smoke step. That
   environment had no protection, so any account or App able to dispatch the
-  workflow could publish to TestPyPI unreviewed (ZEOCORE-SOW-30 §3.2). A test
+  workflow could publish to TestPyPI unreviewed. A test
   now pins the dispatch options to `pypi` and the workflow's environments to
   `pypi` alone. `CONTRIBUTING.md`'s release steps drop TestPyPI staging, say the
-  operator tags, and name `zeroemployeeorg` as the trusted publisher's owner.
+  repository owner tags, and name `zeroemployeeorg` as the trusted publisher's owner.
 
 ## [0.15.0] - 2026-10-12
 
@@ -224,8 +224,7 @@ commit:
   another attempt needs a new key and is a new occurrence, never an automatic
   retry. YouTube retention defers on it.
 
-- **A named session file for a product's service user** (operator ruling,
-  2026-10-12; client-access proposal §9, option A). `ZEOCORE_SESSION_FILE`
+- **A named session file for a product's service user**. `ZEOCORE_SESSION_FILE`
   selects `FileSecureSessionStore`. It is opt-in, never a fallback, and checks:
   - a 0700 directory owned by the user, with no symbolic link in the path;
   - no directory above it writable by another user unless it is sticky;
@@ -243,29 +242,29 @@ commit:
     back;
   - **clearer CLI answers:** a stop answers its `control` and `scope`, and a
     426 answers `upgrade_required`;
-  - **the parity fixtures for ZEO-RT's door** (ZEOCORE-SOW-27 §3), in
+  - **the parity fixtures for ZEO-RT's door**, in
     `contracts/broker-1.4/`: digest vectors for one request per 1.4.0
     operation, plus `on_behalf_of` variants, each validated against the
     frozen schemas, with zeoconnect's own conformance cases vendored beside
     them. `tools/broker-1.4-digest-vectors.py` rewrites them.
 
 - **Delegated PyPI releases** (`zeocore release pypi apply | approve`), on the
-  operator's delegation of 2026-10-11.
+  a delegation of 2026-10-11.
   - The `zeo-release` GitHub App creates the release tag with a one-repository
     token minted from its Keychain key.
-  - matorclawson approves the waiting `pypi` deployment, once, only for that
+  - the release approver approves the waiting `pypi` deployment, once, only for that
     exact tag and commit.
   - `admit` refuses unless only the two identities, together, can release:
-    matorclawson is the only reviewer with self-review prevented and no admin
+    the release approver is the only reviewer with self-review prevented and no admin
     bypass, only `v*` tags deploy, and a tag ruleset lets only the App touch
     `v*`.
   - The targets are a reviewed table: zeocore, zeocreator, zero-employee and
     sovereign-agent.
 
 - **The PyPI adapter** (`zeocore release pypi plan | admit | apply |
-  reconcile | verify`), on ZEOCORE-SOW-26.
+  reconcile | verify`).
   - `plan` checks the commit is reviewed and the version agrees everywhere.
-  - `admit` checks that only the operator can approve the publish: the tag's
+  - `admit` checks that only the repository owner can approve the publish: the tag's
     creator can't approve its own deployment or bypass it as an admin, and
     only `v*` tags may deploy.
   - `apply` creates the release tag, its one effect, under a durable intent,
@@ -275,8 +274,8 @@ commit:
     that each attestation names that file's digest.
 
 - **One sign-and-verify step for every org executable** (`zeo_core.release.signing`,
-  `zeocore release sign | verify`), on ZEOCORE-SOW-19 to SOW-22. It is built
-  first, before the PyPI adapter, because the Go seats and Pomar wait on it.
+  `zeocore release sign | verify`). It is built
+  first, before the PyPI adapter, because Go callers wait on it.
   - Internal Darwin releases sign with ZEO Runtime Code Signing, pinned by its
     leaf SHA-1. Distributed releases hold as `notarisation_unbuilt`; Linux is
     refused as signed until a Linux contract is adopted.
@@ -292,7 +291,7 @@ commit:
     on matormini from another host.
   - The signing service on matormini (`zeocore release serve`) and its client
     (`zeocore release send`). It is tailnet-only and identifies callers by
-    `tailscale whois`. It admits a request only under ZEOCORE-SOW-24 §1: a
+    `tailscale whois`. It admits a request only under its admission rule: a
     node, product and identifier allowlist; the manifest read from GitHub at
     a merged commit; internal audience only; size, count and rate bounds; and
     a durable journal of every request.
@@ -316,7 +315,7 @@ commit:
   contract. The cursor assumes `expense_date`, and that is unverified until a
   live sandbox run. **So every `ExpensePage` reports
   `completeness="unverified"`**, and a run that reaches `next_to=None` is not
-  proof of a complete window (org #787, council ruling on E4).
+  proof of a complete window.
 - **The `zeocore` command**, for callers that don't import Python: the ZEOconnect
   Broker and WEB, TypeScript pipelines, scripts. JSON on stdin and JSON lines on
   stdout with the result last. Exit codes are the YouTube publish command's
@@ -359,10 +358,10 @@ commit:
   From 1.0.0 it needs a major version. A wire-incompatible change to a
   runtime-host-v1 model also raises `RUNTIME_HOST_PROTOCOL_VERSION`.
 - **The merger's decision core, ported into zeocore** (`zeo_core.merger`). This
-  follows the operator's ruling that the merger is a zeocore app; ZEO-LEDGER owns
+  follows the decision that the merger is a zeocore app; the ledger service owns
   the decision contract and reviews the port.
   - It's a port of zeomerger's register reader, decision core, pass and journal.
-  - It is held to ZEO-LEDGER's language-neutral parity fixtures, committed byte
+  - It is held to the ledger service's language-neutral parity fixtures, committed byte
     for byte under `contracts/merger-v1/`: 29 decision cases (v2), 11 whole-run
     cases (v4) and 14 register cases.
   - It never writes the register, makes exactly one merge call per receipt with
@@ -379,7 +378,7 @@ commit:
   - The GitHub adapter is in; the `zeocore merger` command follows.
 - **GitHub App installation tokens for an isolated principal**
   (`zeo_core.integrations.github.app_tokens`, `github-app` extra). These are
-  for the merger, which by the operator's ruling is a zeocore app whose key is
+  for the merger, which is a zeocore app whose key is
   kept outside ZEOconnect.
   - It signs an RS256 App JWT and mints a token for exactly one repository and
     exactly the requested permissions. A broader grant is revoked and refused.
@@ -403,19 +402,16 @@ These change what a caller sees. The session store API and the
 | no connection to the production Broker | "hosted transport is unavailable" | `HostedUnreachableError` with the contract's off-network wording; a development origin keeps the old message |
 | a response field zeocore doesn't know | the response is invalid | the field is ignored (contract §10) |
 
-- **A Broker 503 is an outage, never a refusal and never a stop** (council
-  ruling E7). It is not evidence that an effectful request was not accepted,
+- **A Broker 503 is an outage, never a refusal and never a stop**. It is not evidence that an effectful request was not accepted,
   and it grants no retry: an effect is sent once. The one safe read,
   `google.drive.file.download`, is attempted a second time only when no
   response arrived, never because of a 503 (contract §9).
 - **"Refused" is not evidence of non-acceptance.** Only a stop is a positive
   statement about what the Broker did.
 
-- **PyPI `admit` checks what a non-Admin can see** (the operator, SOW-29,
-  option C). It no longer requires the exact `v*` ruleset bypass list, which
-  GitHub hides from anyone without Admin, and no agent is an Admin under ruling
-  r7. It requires the ruleset to be active on `refs/tags/v*` with no
-  exclusions, restricting creation, update and deletion, and matorclawson's own
+- **PyPI `admit` checks what a non-Admin can see** It no longer requires the exact `v*` ruleset bypass list, which
+  GitHub hides from anyone without Admin, and no agent is an Admin. It requires the ruleset to be active on `refs/tags/v*` with no
+  exclusions, restricting creation, update and deletion, and the release approver's own
   `current_user_can_bypass` to be `never` (`approver_can_bypass` otherwise). A
   hidden bypass list is now read as hidden, not as an error.
 - **`zero-employee` is no longer a PyPI target.** It is now zeoruntime,
@@ -437,17 +433,17 @@ These change what a caller sees. The session store API and the
   `merge`.** `sha` is a required keyword, the full 40-hex commit the merge was
   approved for, and GitHub refuses the merge if the head has moved. `squash`
   and `rebase` are refused. Nothing in zeocore called it. In ZEO, merging is
-  zeomerger's alone (operator decision, 2026-10-10).
+  zeomerger's alone.
 
 ### Deprecated
 
-- **The ZEOconnect client commands for seats** (`zeocore login`, `logout`,
-  `whoami`, `connections`, `invoke` and `artifact get`). A seat uses `zeo`,
-  ZEO-RT's front door, for every Broker operation (ZEOCORE-SOW-27). The
+- **The ZEOconnect client commands for agents** (`zeocore login`, `logout`,
+  `whoami`, `connections`, `invoke` and `artifact get`). An agent uses `zeo`,
+  ZEO-RT's front door, for every Broker operation. The
   commands stay for a product running as its own macOS service user,
   `zs-<product>` (the first is `zs-newsroom-intake`). From Broker contract 1.4
   the Broker refuses a product's grant from any other user, `rodbot` and an
-  author's own login included, with `app_identity_unverified`, and a seat's
+  author's own login included, with `app_identity_unverified`, and an agent's
   grant with `door_required`. The Broker enforces this, not zeocore.
 
 ### Fixed
@@ -456,7 +452,7 @@ These change what a caller sees. The session store API and the
   now `https://broker.connect.zeo.ac`, the Broker, which is reachable only on
   the organisation's private network (contract §2). The retired
   `https://connect.zeroemployee.org` and the browser-facing
-  `https://connect.zeo.ac` are refused as transport origins (org #791).
+  `https://connect.zeo.ac` are refused as transport origins.
 - **YouTube retention no longer deletes data during a stop or an outage.** A
   Broker stop or a 503 used to read as "refused", which removed `youtube.json`
   as if access had lapsed. Both now defer, as an unreachable Broker already
@@ -508,7 +504,7 @@ These change what a caller sees. The session store API and the
   sent it. Now the header is checked first on every Broker response, so a
   missing, different or doubled header is a protocol failure. It is never
   retried, refreshed around or read as a stop. A Broker 503 *with* the header is
-  still an outage and is retried (org #787, council ruling E5).
+  still an outage and is retried.
   **What this means in practice:** a 502 or 503 from a CDN or edge proxy,
   which carries no Broker header, is the most common real outage. It now ends
   a relayed YouTube upload at once, holding the job as `upload_rejected`,
@@ -528,8 +524,7 @@ These change what a caller sees. The session store API and the
   0.10.0. The hosted origin is still pinned to `connect.zeroemployee.org`, which
   no longer names the ZEOconnect deployment; local integrations are unaffected. This release
   changes relay failure handling. It does not claim conformance to Broker
-  contract `1.0.0` and does not repair the hosted origin; both are for 0.14.0
-  (org #791).
+  contract `1.0.0` and does not repair the hosted origin; both are for 0.14.0.
 
 ## [0.12.0] - 2026-10-08
 
@@ -952,7 +947,7 @@ Adopter path: install → [`examples/capability_authoring.py`](examples/capabili
 
 - Package version aligned at `0.5.0` (`pyproject.toml` and
   `zeo_core.__version__`). Contracts module version is `1.1.0`.
-- Ecosystem Python ruling recorded: forthcoming Zero Employee releases
+- Ecosystem Python decision recorded: forthcoming Zero Employee releases
   align on Python 3.13; ZeoCore does not restore 3.12 CI.
 - README / GET-STARTED / `llms.txt` lead with `@capability` as the
   canonical authoring surface. `BaseZeoTool` remains fully supported.
@@ -980,7 +975,7 @@ Adopter path: install → [`examples/capability_authoring.py`](examples/capabili
 
 ### Changed
 
-- **`.env` adopted as the documented home for secrets** (RULING-356). Not a
+- **`.env` adopted as the documented home for secrets**. Not a
   runtime change — zeocore already merges `os.environ` over YAML config, so
   this changes where a byte is typed, not what the process does with it. It
   is adopted because YAML config files get committed by default and `.env`
